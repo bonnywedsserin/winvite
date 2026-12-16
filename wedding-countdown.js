@@ -1,13 +1,13 @@
 (() => {
   const cardContent = document.querySelector('.card > div');
+  const weddingDate = document.querySelector('.arch .wedding-date');
   const date = window.invitation?.date;
   // Use the same ceremony timestamp as the invitation, including its UTC offset.
   const weddingTime = typeof date === 'string' && /(?:Z|[+-]\d{2}:?\d{2})$/i.test(date)
     ? Date.parse(date)
     : NaN;
 
-  if (!cardContent || !Number.isFinite(weddingTime) ||
-      cardContent.querySelector('.forever-countdown')) return;
+  if (!cardContent || !weddingDate || !Number.isFinite(weddingTime)) return;
 
   const countdown = document.createElement('section');
   countdown.className = 'forever-countdown';
@@ -47,7 +47,11 @@
   }
 
   update();
-  cardContent.append(countdown);
+  const venueCountdownSlot = document.createElement('div');
+  venueCountdownSlot.className = 'venue-countdown-slot';
+  weddingDate.replaceWith(venueCountdownSlot);
+  venueCountdownSlot.append(countdown);
+  cardContent.append(weddingDate);
   const card = cardContent.parentElement;
   card.classList.add('has-forever-countdown');
   cardContent.classList.add('countdown-card-content');
