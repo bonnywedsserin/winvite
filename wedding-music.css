@@ -1,0 +1,73 @@
+#music-toggle {
+  position: fixed;
+  /* Step inward past the invitation card's corner decoration. */
+  top: calc(env(safe-area-inset-top, 0px) + clamp(30px, 4.5svh, 48px));
+  right: max(
+    calc(env(safe-area-inset-right, 0px) + 12px),
+    calc((100% - min(100%, 48rem)) / 2 + clamp(60px, 17vw, 84px))
+  );
+  z-index: 21;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #795320;
+  translate: clamp(18px, 6.4vw, 25px) 12px;
+}
+
+@media (min-width: 540px) {
+  #music-toggle {
+    translate: 27px 17px;
+  }
+}
+
+body:not(.invitation-card-open) #music-toggle,
+#music-toggle[hidden] {
+  display: none;
+}
+
+.inv-progress #music-toggle {
+  position: static;
+  translate: none;
+  flex: 0 0 44px;
+}
+
+#music-toggle svg {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border: 1px solid #b38a43;
+  border-radius: 50%;
+  background: #faf1e1;
+  box-shadow: 0 2px 7px rgba(121, 83, 32, .16);
+}
+
+#music-toggle:not([data-sound="on"]) .music-waves,
+#music-toggle:not([data-sound="off"]) .music-slash,
+#music-toggle .music-play {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #music-toggle {
+    animation: music-appear-page-two 200ms ease-out 100ms both;
+  }
+
+  .inv-progress #music-toggle {
+    animation-name: music-appear-page-three;
+  }
+}
+
+@keyframes music-appear-page-two {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes music-appear-page-three {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
