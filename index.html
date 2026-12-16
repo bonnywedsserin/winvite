@@ -22,7 +22,7 @@
   <link rel="preload" as="image" href="assets/bottom.webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/seal.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="wedding-countdown.css">
+  <link rel="stylesheet" href="wedding-countdown.css?v=date-swap-2">
   <link rel="stylesheet" href="wedding-music.css">
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&amp;display=swap"
@@ -38,7 +38,7 @@
   </noscript>
   <script defer src="invitation.js"></script>
   <script defer src="app.js"></script>
-  <script defer src="wedding-countdown.js"></script>
+  <script defer src="wedding-countdown.js?v=date-swap-2"></script>
 </head>
 <body>
 <main>
@@ -77,6 +77,15 @@
           Valiyapadathu House, Kalamassery, Ernakulam
         </p>
       </div>
+
+      <time class="wedding-date" datetime="2027-01-30T11:00"
+            aria-label="Saturday, January 30, 2027 at 11 AM">
+        <span class="date-weekday" data-date-part="weekday" aria-hidden="true">Saturday</span>
+        <span class="date-month" data-date-part="month" aria-hidden="true">January</span>
+        <span class="date-number" data-date-part="number" aria-hidden="true">30</span>
+        <span class="date-year" data-date-part="year" aria-hidden="true">2027</span>
+        <span class="date-time" data-date-part="time" aria-hidden="true">At 11 AM</span>
+      </time>
     </div>
   </article>
 <div class="envelope" aria-hidden="true">
@@ -111,14 +120,17 @@
   <div class="arch">
     <img src="assets/arch.webp" fetchpriority="low" alt="">
     <div class="arch-details">
-      <time class="wedding-date" datetime="2027-01-30T11:00"
-            aria-label="Saturday, January 30, 2027 at 11 AM">
-        <span class="date-weekday" data-date-part="weekday" aria-hidden="true">Saturday</span>
-        <span class="date-month" data-date-part="month" aria-hidden="true">January</span>
-        <span class="date-number" data-date-part="number" aria-hidden="true">30</span>
-        <span class="date-year" data-date-part="year" aria-hidden="true">2027</span>
-        <span class="date-time" data-date-part="time" aria-hidden="true">At 11 AM</span>
-      </time>
+      <div class="venue-countdown-slot">
+        <section class="forever-countdown" aria-labelledby="forever-countdown-title">
+          <h2 id="forever-countdown-title">Counting Down to Forever</h2>
+          <div class="forever-countdown-grid" role="timer" aria-live="off">
+            <div><span data-unit="days"></span><small>Days</small></div>
+            <div><span data-unit="hours"></span><small>Hours</small></div>
+            <div><span data-unit="minutes"></span><small>Minutes</small></div>
+            <div><span data-unit="seconds"></span><small>Seconds</small></div>
+          </div>
+        </section>
+      </div>
       <h3 class="place venue-heading">Venue:</h3>
 
         <p class="venue-address">

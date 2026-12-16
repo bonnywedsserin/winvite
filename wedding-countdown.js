@@ -1,26 +1,13 @@
 (() => {
   const cardContent = document.querySelector('.card > div');
-  const weddingDate = document.querySelector('.arch .wedding-date');
+  const countdown = document.querySelector('.venue-countdown-slot .forever-countdown');
   const date = window.invitation?.date;
   // Use the same ceremony timestamp as the invitation, including its UTC offset.
   const weddingTime = typeof date === 'string' && /(?:Z|[+-]\d{2}:?\d{2})$/i.test(date)
     ? Date.parse(date)
     : NaN;
 
-  if (!cardContent || !weddingDate || !Number.isFinite(weddingTime)) return;
-
-  const countdown = document.createElement('section');
-  countdown.className = 'forever-countdown';
-  countdown.setAttribute('aria-labelledby', 'forever-countdown-title');
-  countdown.innerHTML = `
-    <h2 id="forever-countdown-title">Counting Down to Forever</h2>
-    <div class="forever-countdown-grid" role="timer" aria-live="off">
-      <div><span data-unit="days"></span><small>Days</small></div>
-      <div><span data-unit="hours"></span><small>Hours</small></div>
-      <div><span data-unit="minutes"></span><small>Minutes</small></div>
-      <div><span data-unit="seconds"></span><small>Seconds</small></div>
-    </div>
-  `;
+  if (!cardContent || !countdown || !Number.isFinite(weddingTime)) return;
 
   const timer = countdown.querySelector('[role="timer"]');
   const values = [...timer.querySelectorAll('[data-unit]')];
@@ -47,11 +34,6 @@
   }
 
   update();
-  const venueCountdownSlot = document.createElement('div');
-  venueCountdownSlot.className = 'venue-countdown-slot';
-  weddingDate.replaceWith(venueCountdownSlot);
-  venueCountdownSlot.append(countdown);
-  cardContent.append(weddingDate);
   const card = cardContent.parentElement;
   card.classList.add('has-forever-countdown');
   cardContent.classList.add('countdown-card-content');
