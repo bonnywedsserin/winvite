@@ -807,3 +807,6 @@ html:has(.stage[data-envelope-loading]) body,
 #music-toggle {
   -webkit-tap-highlight-color: transparent;
 }
+.arch .venue-wishes {
+  transform: translateY(-2px);
+}
