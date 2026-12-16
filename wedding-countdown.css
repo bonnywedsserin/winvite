@@ -17,8 +17,8 @@
 
 .venue-countdown-slot .forever-countdown h2 {
   margin: 0 0 .32rem;
-  font-size: clamp(.62rem, 2vw, .72rem);
-  font-weight: 600;
+  font-size: clamp(.72rem, 2.3vw, .9rem);
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -115,5 +115,10 @@
 }
 
 .venue-countdown-slot .forever-countdown {
-  transform: translateY(40x);
+  transform: translateY(60%);
+}
+#forever-countdown-title {
+  font-size: clamp(.85rem, 2.6vw, 1.05rem);
+  font-weight: 800;
+  transform: translateY(-12px);
 }
