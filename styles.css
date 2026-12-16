@@ -589,7 +589,7 @@ html.envelope-pending .pages {
     z-index: 20;
     left: 50%;
     bottom: max(9px, calc(env(safe-area-inset-bottom, 0px) + 5px));
-    transform: translateX(-50%) scale(0.78);
+    transform: translateX(-50%) scale(0.75);
     transform-origin: center bottom;
     display: flex;
     align-items: center;

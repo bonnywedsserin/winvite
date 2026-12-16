@@ -115,10 +115,10 @@
 }
 
 .venue-countdown-slot .forever-countdown {
-  transform: translateY(60%);
+  transform: translateY(40%);
 }
 #forever-countdown-title {
   font-size: clamp(.85rem, 2.6vw, 1.05rem);
-  font-weight: 800;
+  font-weight: 700;
   transform: translateY(-12px);
 }
