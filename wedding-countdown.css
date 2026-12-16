@@ -1,11 +1,21 @@
-.card .forever-countdown {
+.venue-countdown-slot {
+  display: grid;
+  place-items: center;
+  width: 94%;
+  min-height: 5.74em;
+  margin: .45em auto 0;
+  font-size: clamp(.69rem, 3.35vw, 1.8rem);
+  font-size: 6cqi;
+}
+
+.venue-countdown-slot .forever-countdown {
   width: min(100%, 20rem);
   margin: 0 auto;
   color: #58352F;
   text-align: center;
 }
 
-.card .forever-countdown h2 {
+.venue-countdown-slot .forever-countdown h2 {
   margin: 0 0 .32rem;
   font-size: clamp(.62rem, 2vw, .72rem);
   font-weight: 600;
@@ -40,6 +50,22 @@
 .forever-countdown-grid small {
   font-size: clamp(.52rem, 1.7vw, .62rem);
   line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* Keep the date's three-column layout in the card's existing bottom slot. */
+.card .wedding-date {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: ". month ." "weekday number time" ". year .";
+  align-items: center;
+  gap: .12em .5em;
+  width: min(100%, 27rem);
+  margin-inline: auto;
+  font: 700 clamp(.7rem, 3.35vw, 1.35rem)/1.25 "Lora", Georgia, serif;
+  font-size: clamp(.65rem, 3 cqi, 1.35rem);
+  letter-spacing: .04em;
+  text-align: center;
   text-transform: uppercase;
 }
 
@@ -86,4 +112,8 @@
 /* Give the names their own space between the two text blocks. */
 .card.has-forever-countdown .wedding-details .embossed-art {
   margin-block: clamp(.45rem, 2.65svh, 1.1rem);
+}
+
+.venue-countdown-slot .forever-countdown {
+  transform: translateY(40x);
 }
