@@ -854,3 +854,19 @@ height: 36px;
   height: 100%;
   aspect-ratio: 1 / 1;
 }
+.cover > .mast > .caps {
+  font-weight: 700;
+}
+.inv-navigation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inv-scroll {
+  position: static;
+  transform: none;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+}
