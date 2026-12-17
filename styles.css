@@ -750,9 +750,12 @@ html.envelope-pending .pages {
   bottom: max(40px, calc(env(safe-area-inset-bottom, 0px) + 30px));
 }
 .arch .venue-qr,
-.arch .venue-blessing,
 .arch .venue-wishes {
   transform: translateY(10px);
+}
+
+.arch .venue-blessing {
+  transform: translateY(15px);
 }
 .groom-name {
   text-align: right;
