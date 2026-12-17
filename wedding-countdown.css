@@ -121,7 +121,7 @@
 #forever-countdown-title {
   font-size: clamp(.85rem, 2.6vw, 1.05rem);
   font-weight: 700;
-  transform: translateY(-12px);
+  transform: translateY(-8px);
 }
 .card .wedding-details .wedding-date {
   font-size: clamp(15px, 4.5cqi, 24px);

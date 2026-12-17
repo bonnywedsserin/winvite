@@ -434,7 +434,7 @@ html.envelope-pending .pages {
 .venue-qr {
   display: grid;
   place-items: center;
-  width: 140px; /* QR code size */
+  width: 125px; /* QR code size */
   max-width: 100%;
   aspect-ratio: 1;
   background: transparent;
