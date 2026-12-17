@@ -4,7 +4,7 @@ history.scrollRestoration = 'manual';
 const c = window.invitation;
 
 // Timing controls (milliseconds)
-const cardPauseMs = 25000;
+const cardPauseMs = 30000;
 const venueRollMs = 2400;
 const manualUnfoldMs = 2400;
 const autoUnfoldMs = 1800;
@@ -231,6 +231,9 @@ if (venueArch) {
 
 // 4. Invitation progress controls and pausable playback
 const glow = seal.querySelector('.seal-flower');
+const navigation = document.createElement('div');
+navigation.className = 'inv-navigation';
+navigation.hidden = true;
 const controls = document.createElement('nav');
 controls.className = 'inv-progress';
 controls.setAttribute('aria-label', 'Invitation playback and navigation');
@@ -243,15 +246,21 @@ controls.innerHTML = `
   <button type="button" class="inv-play" aria-label="Pause automatic playback">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path class="inv-pause-icon" d="M7 4.5v11M13 4.5v11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="inv-play-icon" d="M7 4.5 15 10 7 15.5Z" fill="currentColor"/><path class="inv-replay-icon" d="M4 6v5h5M4.5 10a6 6 0 1 1 1.4 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
-  <button type="button" class="inv-next" aria-label="Go to the next page">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 7 7 7-7M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
 `;
-document.body.append(controls);
+
+const nextButton = document.createElement('button');
+nextButton.type = 'button';
+nextButton.className = 'inv-scroll';
+nextButton.innerHTML = `
+  <svg class="inv-scroll-up" viewBox="0 0 16 10" aria-hidden="true"><path d="m2 8 6-6 6 6"/></svg>
+  <span>SCROLL</span>
+  <svg class="inv-scroll-down" viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6"/></svg>
+`;
+navigation.append(controls, nextButton);
+document.body.append(navigation);
 
 const steps = [...controls.querySelectorAll('.inv-step')];
 const playButton = controls.querySelector('.inv-play');
-const nextButton = controls.querySelector('.inv-next');
 
 function venueDestination() {
   const page = document.scrollingElement || document.documentElement;
@@ -298,7 +307,7 @@ function scrollImmediately(top) {
 
 function renderControls() {
   const active = currentPage();
-  controls.hidden = active === 0;
+  navigation.hidden = active === 0;
   if (musicToggle) {
     const parent = active === 2 ? controls : document.body;
     if (musicToggle.parentNode !== parent) {
@@ -330,9 +339,8 @@ function renderControls() {
   const replay = active === 2 && !playing && ['complete', 'manual'].includes(phase.name);
   controls.dataset.playback = playing ? 'playing' : replay ? 'replay' : 'paused';
   playButton.setAttribute('aria-label', playing ? 'Pause automatic playback' : replay ? 'Replay invitation' : 'Resume automatic playback');
-  nextButton.hidden = false;
-  nextButton.setAttribute('aria-label', active === 2 ? 'Go to previous page' : 'Go to next page');
-  controls.classList.toggle('is-final', active === 2);
+  nextButton.setAttribute('aria-label', active === 2 ? 'Scroll up to the invitation' : 'Scroll down to wedding details');
+  navigation.classList.toggle('is-final', active === 2);
 }
 
 function stopPlayback() {
@@ -490,7 +498,7 @@ seal.addEventListener('click', () => {
 });
 
 function manualNavigation(event) {
-  if (event.target?.closest?.('.inv-progress')) return;
+  if (event.target?.closest?.('.inv-navigation')) return;
   if (event.type === 'wheel' && event.ctrlKey) return;
   if (event.type === 'keydown' && !['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) return;
   venuePinned = false;

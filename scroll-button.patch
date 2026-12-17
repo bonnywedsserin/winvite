@@ -1,0 +1,229 @@
+--- a/app.js
++++ b/app.js
+@@ -231,6 +231,9 @@
+ 
+ // 4. Invitation progress controls and pausable playback
+ const glow = seal.querySelector('.seal-flower');
++const navigation = document.createElement('div');
++navigation.className = 'inv-navigation';
++navigation.hidden = true;
+ const controls = document.createElement('nav');
+ controls.className = 'inv-progress';
+ controls.setAttribute('aria-label', 'Invitation playback and navigation');
+@@ -243,15 +246,21 @@
+   <button type="button" class="inv-play" aria-label="Pause automatic playback">
+     <svg viewBox="0 0 20 20" aria-hidden="true"><path class="inv-pause-icon" d="M7 4.5v11M13 4.5v11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="inv-play-icon" d="M7 4.5 15 10 7 15.5Z" fill="currentColor"/><path class="inv-replay-icon" d="M4 6v5h5M4.5 10a6 6 0 1 1 1.4 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   </button>
+-  <button type="button" class="inv-next" aria-label="Go to the next page">
+-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 7 7 7-7M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+-  </button>
+ `;
+-document.body.append(controls);
++
++const nextButton = document.createElement('button');
++nextButton.type = 'button';
++nextButton.className = 'inv-scroll';
++nextButton.innerHTML = `
++  <svg class="inv-scroll-up" viewBox="0 0 16 10" aria-hidden="true"><path d="m2 8 6-6 6 6"/></svg>
++  <span>SCROLL</span>
++  <svg class="inv-scroll-down" viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6"/></svg>
++`;
++navigation.append(controls, nextButton);
++document.body.append(navigation);
+ 
+ const steps = [...controls.querySelectorAll('.inv-step')];
+ const playButton = controls.querySelector('.inv-play');
+-const nextButton = controls.querySelector('.inv-next');
+ 
+ function venueDestination() {
+   const page = document.scrollingElement || document.documentElement;
+@@ -298,7 +307,7 @@
+ 
+ function renderControls() {
+   const active = currentPage();
+-  controls.hidden = active === 0;
++  navigation.hidden = active === 0;
+   if (musicToggle) {
+     const parent = active === 2 ? controls : document.body;
+     if (musicToggle.parentNode !== parent) {
+@@ -330,9 +339,8 @@
+   const replay = active === 2 && !playing && ['complete', 'manual'].includes(phase.name);
+   controls.dataset.playback = playing ? 'playing' : replay ? 'replay' : 'paused';
+   playButton.setAttribute('aria-label', playing ? 'Pause automatic playback' : replay ? 'Replay invitation' : 'Resume automatic playback');
+-  nextButton.hidden = false;
+-  nextButton.setAttribute('aria-label', active === 2 ? 'Go to previous page' : 'Go to next page');
+-  controls.classList.toggle('is-final', active === 2);
++  nextButton.setAttribute('aria-label', active === 2 ? 'Scroll up to the invitation' : 'Scroll down to wedding details');
++  navigation.classList.toggle('is-final', active === 2);
+ }
+ 
+ function stopPlayback() {
+@@ -490,7 +498,7 @@
+ });
+ 
+ function manualNavigation(event) {
+-  if (event.target?.closest?.('.inv-progress')) return;
++  if (event.target?.closest?.('.inv-navigation')) return;
+   if (event.type === 'wheel' && event.ctrlKey) return;
+   if (event.type === 'keydown' && !['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) return;
+   venuePinned = false;
+--- a/styles.css
++++ b/styles.css
+@@ -581,7 +581,7 @@
+   }
+ }
+ /* Invitation playback dock */
+-   .inv-progress {
++  .inv-navigation {
+     --dock-gold: #99702f;
+     --dock-fill: #b38a43;
+     --dock-bg: rgba(250, 241, 225, .94);
+@@ -591,6 +591,9 @@
+     bottom: max(9px, calc(env(safe-area-inset-bottom, 0px) + 5px));
+     transform: translateX(-50%) scale(0.85);
+     transform-origin: center bottom;
++  }
++
++  .inv-progress {
+     display: flex;
+     align-items: center;
+     gap: 5px;
+@@ -656,16 +659,12 @@
+     border-radius: inherit;
+   }
+   
+-  .inv-progress .inv-play,
+-  .inv-progress .inv-next {
++  .inv-progress .inv-play {
+     display: grid;
+     place-items: center;
+     width: 36px;
+     height: 36px;
+     border-radius: 50%;
+-  }
+-  
+-  .inv-progress .inv-play {
+     border: 1px solid rgba(172, 129, 57, .45);
+     background: rgba(255, 252, 246, .65);
+   }
+@@ -678,19 +677,55 @@
+   .inv-progress[data-playback="paused"] .inv-play-icon,
+   .inv-progress[data-playback="replay"] .inv-replay-icon { display: inline; }
+   
+-  .inv-progress .inv-next[hidden] { display: none; }
+-  .inv-progress .inv-next svg {
+-    height: 20px;
+-    width: 20px;
+-    animation: inv-hop 1.5s ease-in-out infinite;
++  .inv-scroll {
++    position: absolute;
++    left: calc(100% + clamp(12px, 4vw, 24px));
++    top: 50%;
++    transform: translateY(-50%);
++    display: grid;
++    grid-template-rows: 9px auto 9px;
++    place-content: center;
++    justify-items: center;
++    gap: 3px;
++    box-sizing: border-box;
++    width: 54px;
++    height: 54px;
++    padding: 0;
++    border: 1px solid #b38a43;
++    border-radius: 50%;
++    background-color: #faf1e1;
++    color: #58352f;
++    font: 700 10px/1 Georgia, serif;
++    letter-spacing: .04em;
++    cursor: pointer;
++    touch-action: manipulation;
++    -webkit-tap-highlight-color: transparent;
++    animation: inv-scroll-pulse 3s ease-in-out infinite;
+   }
+-  
+-  @keyframes inv-hop {
+-    0%, 65%, 100% { transform: translateY(0); }
+-    30% { transform: translateY(4px); }
++
++  .inv-scroll svg {
++    display: block;
++    width: 14px;
++    height: 9px;
++    fill: none;
++    stroke: currentColor;
++    stroke-width: 2;
++    stroke-linecap: round;
++    stroke-linejoin: round;
++  }
++
++  .inv-navigation:not(.is-final) .inv-scroll-up,
++  .inv-navigation.is-final .inv-scroll-down {
++    visibility: hidden;
++  }
++
++  @keyframes inv-scroll-pulse {
++    0%, 100% { background-color: #faf1e1; box-shadow: 0 2px 6px rgba(103, 70, 25, .12); }
++    50% { background-color: #f2dfba; box-shadow: 0 2px 9px rgba(103, 70, 25, .26); }
+   }
+   
+-  .inv-progress button:focus-visible {
++  .inv-progress button:focus-visible,
++  .inv-scroll:focus-visible {
+     outline: 2px solid var(--dock-gold);
+     outline-offset: 1px;
+   }
+@@ -702,16 +737,16 @@
+   @media (prefers-reduced-motion: reduce) {
+     .inv-progress .inv-step,
+     .inv-progress .inv-step > span { transition: none; }
+-    .inv-progress .inv-next svg { animation: none; }
++    .inv-scroll { animation: none; }
+   }
+-  .inv-progress[hidden] {
++  .inv-navigation[hidden] {
+     display: none;
+   }
+   .inv-progress .inv-step[data-page="0"] {
+     display: none;
+   }
+   /* Carousel position on the second page only */
+-.inv-progress:not(.is-final) {
++.inv-navigation:not(.is-final) {
+   bottom: max(40px, calc(env(safe-area-inset-bottom, 0px) + 30px));
+ }
+ .arch .venue-qr,
+@@ -767,27 +802,6 @@
+   clip-path: inset(61% 0 0 0);
+   transform: translate(-50%, var(--name-gap));
+ }
+-/* Upward jumping arrow on Page 3 */
+-.inv-progress.is-final .inv-next svg {
+-  transform: rotate(180deg);
+-  animation-name: inv-hop-up;
+-}
+-
+-@keyframes inv-hop-up {
+-  0%, 65%, 100% {
+-    transform: rotate(180deg) translateY(0);
+-  }
+-
+-  30% {
+-    transform: rotate(180deg) translateY(4px);
+-  }
+-}
+-
+-@media (prefers-reduced-motion: reduce) {
+-  .inv-progress.is-final .inv-next svg {
+-    animation: none;
+-  }
+-}
+ @media (min-width: 49rem) {
+   body,
+   .intro .stage {
+@@ -806,4 +820,4 @@
+ .seal,
+ #music-toggle {
+   -webkit-tap-highlight-color: transparent;
+-}
+\ No newline at end of file
++}

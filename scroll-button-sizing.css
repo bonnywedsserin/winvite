@@ -1,0 +1,26 @@
+/* Add at the end of styles.css. */
+.inv-navigation {
+  width: max-content;
+}
+
+.inv-progress {
+  max-width: none;
+}
+
+.inv-progress .inv-play {
+  flex: 0 0 36px;
+}
+
+.inv-scroll {
+  left: calc(100% + 10px);
+  width: 44px;
+  height: 44px;
+  grid-template-rows: 8px auto 8px;
+  gap: 2px;
+  font-size: 9px;
+}
+
+.inv-scroll svg {
+  width: 12px;
+  height: 8px;
+}
