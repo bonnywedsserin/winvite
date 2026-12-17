@@ -67,6 +67,7 @@
   letter-spacing: .04em;
   text-align: center;
   text-transform: uppercase;
+  translate: 0 15px;
 }
 
 /* Fit page two to the stage and distribute its three content groups. */
@@ -115,10 +116,23 @@
 }
 
 .venue-countdown-slot .forever-countdown {
-  transform: translateY(40%);
+  transform: translateY(30%);
 }
 #forever-countdown-title {
   font-size: clamp(.85rem, 2.6vw, 1.05rem);
   font-weight: 700;
   transform: translateY(-12px);
+}
+.card .wedding-details .wedding-date {
+  font-size: clamp(15px, 4.5cqi, 24px);
+}
+.venue-countdown-slot .forever-countdown-grid [data-unit],
+.venue-countdown-slot .forever-countdown-grid small {
+  font-weight: 700;
+}
+.venue-countdown-slot .forever-countdown-grid > * {
+  border-radius: 10px;
+  aspect-ratio: 1 / .65;
+box-sizing: border-box;
+align-self: center;
 }

@@ -428,13 +428,13 @@ html.envelope-pending .pages {
 
 .arch .venue-heading,
 .arch .venue-address {
-  transform: translateY(18px);
+  transform: translateY(1px);
 }
 
 .venue-qr {
   display: grid;
   place-items: center;
-  width: 120px; /* QR code size */
+  width: 140px; /* QR code size */
   max-width: 100%;
   aspect-ratio: 1;
   background: transparent;
@@ -717,7 +717,7 @@ html.envelope-pending .pages {
 .arch .venue-qr,
 .arch .venue-blessing,
 .arch .venue-wishes {
-  transform: translateY(10px);
+  transform: translateY(-1px);
 }
 .groom-name {
   text-align: right;
@@ -737,7 +737,7 @@ html.envelope-pending .pages {
 }
 .card .embossed-art {
   position: relative;
-  --name-gap: 15px;
+  --name-gap: 7px;
   --names-width: 90%;
 }
 
@@ -808,5 +808,11 @@ html:has(.stage[data-envelope-loading]) body,
   -webkit-tap-highlight-color: transparent;
 }
 .arch .venue-wishes {
+  transform: translateY(-5px);
+}
+.card .wedding-verse {
+  translate: 0 -8px;
+}
+.arch .venue-blessing {
   transform: translateY(-2px);
 }
