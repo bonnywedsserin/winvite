@@ -139,3 +139,15 @@ align-self: center;
 #forever-countdown-title {
   font-size: 1.15rem;
 }
+@media (max-width: 600px) {
+  .venue-countdown-slot #forever-countdown-title {
+    max-width: 88%;
+    margin-inline: auto;
+    font-size: clamp(0.8rem, 5cqi, 1rem);
+    letter-spacing: 0.09em;
+    line-height: 1.2;
+    transform: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+}
