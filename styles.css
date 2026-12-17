@@ -243,7 +243,10 @@ html.envelope-pending .pages {
   text-align: center;
 }
 
-.cover > .mast > .caps { top: 11%; }
+.cover > .mast > .caps {
+  top: 11%;
+  font-weight: 700;
+}
 
 .cover > .mast > .covernames {
   top: 112%;
@@ -428,7 +431,7 @@ html.envelope-pending .pages {
 
 .arch .venue-heading,
 .arch .venue-address {
-  transform: translateY(1px);
+  transform: translateY(10px);
 }
 
 .venue-qr {
@@ -717,7 +720,7 @@ html.envelope-pending .pages {
 .arch .venue-qr,
 .arch .venue-blessing,
 .arch .venue-wishes {
-  transform: translateY(-1px);
+  transform: translateY(15px);
 }
 .groom-name {
   text-align: right;
@@ -808,11 +811,11 @@ html:has(.stage[data-envelope-loading]) body,
   -webkit-tap-highlight-color: transparent;
 }
 .arch .venue-wishes {
-  transform: translateY(-5px);
+  transform: translateY(2px);
 }
 .card .wedding-verse {
   translate: 0 -8px;
 }
 .arch .venue-blessing {
-  transform: translateY(-2px);
+  transform: translateY(6px);
 }
